@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Echo — the penguin who copies you</title>
+<meta name="description" content="Talk to Echo the penguin. Echo listens to your voice and repeats exactly what you said." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="stage">
+
+    <!-- background -->
+    <div class="sky"></div>
+    <div class="aurora" id="aurora">
+      <span class="aurora-band band-1"></span>
+      <span class="aurora-band band-2"></span>
+      <span class="aurora-band band-3"></span>
+    </div>
+    <div class="snow" aria-hidden="true"></div>
+
+    <!-- header -->
+    <header class="hud">
+      <div class="hud-eyebrow">01 · voice mimic</div>
+      <h1 class="hud-title">Echo<span class="hud-dot">.</span></h1>
+      <p class="hud-sub">the penguin who repeats every word you say</p>
+    </header>
+
+    <!-- language toggle -->
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang="en-US">EN</button>
+      <button type="button" class="lang-btn" data-lang="bn-BD">বাং</button>
+    </div>
+
+    <!-- main performance area -->
+    <main class="rink">
+
+      <div class="bubble-wrap">
+        <div class="bubble" id="bubble" aria-live="polite">
+          <span class="bubble-speaker" id="bubbleSpeaker">Echo</span>
+          <span class="bubble-text" id="bubbleText">Tap the mic and say something.</span>
+        </div>
+      </div>
+
+      <div class="ice-floe">
+        <!-- penguin -->
+        <svg id="penguin" class="penguin" viewBox="0 0 400 420" role="img" aria-label="Echo the penguin">
+
+          <ellipse class="foot foot-l" cx="168" cy="392" rx="34" ry="12"/>
+          <ellipse class="foot foot-r" cx="232" cy="392" rx="34" ry="12"/>
+
+          <g class="flipper flipper-l">
+            <path d="M120 210 C 70 235, 65 300, 100 340 C 112 320, 118 260, 132 220 Z"/>
+          </g>
+
+          <path class="body" d="M200 40
+                 C 120 40, 84 140, 84 230
+                 C 84 320, 130 385, 200 385
+                 C 270 385, 316 320, 316 230
+                 C 316 140, 280 40, 200 40 Z"/>
+
+          <path class="belly" d="M200 95
+                 C 150 95, 122 175, 122 240
+                 C 122 315, 155 355, 200 355
+                 C 245 355, 278 315, 278 240
+                 C 278 175, 250 95, 200 95 Z"/>
+
+          <g class="flipper flipper-r">
+            <path d="M280 210 C 330 235, 335 300, 300 340 C 288 320, 282 260, 268 220 Z"/>
+          </g>
+
+          <ellipse class="cheek cheek-l" cx="152" cy="150" rx="14" ry="9"/>
+          <ellipse class="cheek cheek-r" cx="248" cy="150" rx="14" ry="9"/>
+
+          <g class="eye eye-l">
+            <ellipse cx="168" cy="115" rx="17" ry="19"/>
+            <circle class="pupil" cx="171" cy="119" r="8"/>
+            <rect class="lid" x="149" y="96" width="38" height="38"/>
+          </g>
+          <g class="eye eye-r">
+            <ellipse cx="232" cy="115" rx="17" ry="19"/>
+            <circle class="pupil" cx="235" cy="119" r="8"/>
+            <rect class="lid" x="213" y="96" width="38" height="38"/>
+          </g>
+
+          <g id="beakClosed" class="beak-state">
+            <path class="beak" d="M172 135 C 172 152, 186 165, 200 165 C 214 165, 228 152, 228 135
+                     C 228 148, 214 156, 200 156 C 186 156, 172 148, 172 135 Z"/>
+          </g>
+
+          <g id="beakOpen" class="beak-state">
+            <path class="beak" d="M170 133 C 170 140, 182 145, 200 145 C 218 145, 230 140, 230 133
+                     C 230 128, 218 124, 200 124 C 182 124, 170 128, 170 133 Z"/>
+            <path class="mouth" d="M176 143 C 176 156, 188 168, 200 168 C 212 168, 224 156, 224 143
+                     C 224 152, 212 159, 200 159 C 188 159, 176 152, 176 143 Z"/>
+            <path class="beak" d="M172 143 C 172 137, 185 133, 200 133 C 215 133, 228 137, 228 143
+                     C 228 139, 215 136, 200 136 C 185 136, 172 139, 172 143 Z"/>
+          </g>
+
+        </svg>
+        <div class="ice-shadow"></div>
+      </div>
+    </main>
+
+    <!-- controls -->
+    <section class="controls">
+      <button type="button" id="micBtn" class="mic-btn" aria-pressed="false">
+        <span class="mic-ring"></span>
+        <span class="mic-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-2.07A7 7 0 0 0 19 12h-2Z"/></svg>
+        </span>
+        <span class="mic-label" id="micLabel">Tap to talk</span>
+      </button>
+
+      <form id="typeForm" class="type-form">
+        <input type="text" id="typeInput" placeholder="…or type something for Echo to say" autocomplete="off" />
+        <button type="submit" class="type-submit">Say it</button>
+      </form>
+
+      <p class="status-line" id="statusLine" role="status"></p>
+    </section>
+
+    <!-- transcript log -->
+    <section class="log-wrap">
+      <div class="log-head">
+        <span>transcript</span>
+        <button type="button" id="clearLog" class="clear-btn">clear</button>
+      </div>
+      <ol class="log" id="log"></ol>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
